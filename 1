@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fresh Schematics</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:#0f0f0f;
+    color:white;
+}
+
+header{
+    background:#1b1b1b;
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:3px solid #3cff00;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+header h1{
+    color:#3cff00;
+}
+
+nav button{
+    background:#3cff00;
+    color:black;
+    border:none;
+    padding:10px 18px;
+    margin-left:10px;
+    cursor:pointer;
+    font-weight:bold;
+    border-radius:8px;
+}
+
+nav button:hover{
+    background:#68ff40;
+}
+
+.page{
+    display:none;
+    padding:30px;
+}
+
+.active{
+    display:block;
+}
+
+.search{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    margin-bottom:25px;
+    font-size:16px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#1f1f1f;
+    border-radius:12px;
+    padding:20px;
+    border:2px solid #2e2e2e;
+    transition:.25s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    border-color:#3cff00;
+}
+
+.card h2{
+    color:#3cff00;
+    margin-bottom:10px;
+}
+
+.card p{
+    margin:8px 0;
+    color:#ddd;
+}
+
+.download{
+    display:inline-block;
+    margin-top:15px;
+    text-decoration:none;
+    background:#3cff00;
+    color:black;
+    padding:12px 18px;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+.download:hover{
+    background:#68ff40;
+}
+
+.coming{
+    opacity:.7;
+}
+
+footer{
+    margin-top:60px;
+    padding:20px;
+    text-align:center;
+    color:#777;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>Fresh Schematics</h1>
+
+<nav>
+<button onclick="showPage('schematics')">Schematics</button>
+<button onclick="showPage('stats')">Farm Stats</button>
+</nav>
+</header>
+
+<section id="schematics" class="page active">
+
+<input
+class="search"
+id="search"
+type="text"
+placeholder="Search schematics..."
+onkeyup="searchSchematics()">
+
+<div class="grid" id="grid">
+
+<div class="card">
+
+<h2>Fresh Order Thing</h2>
+
+<p>Minecraft Version: Unknown</p>
+
+<p>Status: Available</p>
+
+<p>Your first uploaded schematic.</p>
+
+<a class="download" href="Fresh order thing (2).litematic" download>
+Download
+</a>
+
+</div>
+
+<div class="card coming">
+<h2>Coming Soon</h2>
+<p>New schematic arriving soon.</p>
+</div>
+
+<div class="card coming">
+<h2>Coming Soon</h2>
+<p>New schematic arriving soon.</p>
+</div>
+
+<div class="card coming">
+<h2>Coming Soon</h2>
+<p>New schematic arriving soon.</p>
+</div>
+
+<div class="card coming">
+<h2>Coming Soon</h2>
+<p>New schematic arriving soon.</p>
+</div>
+
+</div>
+
+</section>
+<section id="stats" class="page">
+
+<h1 style="color:#3cff00;margin-bottom:20px;">Farm Stats</h1>
+
+<div class="card">
+
+<h2>🚧 Coming Soon</h2>
+
+<p>
+Farm statistics will be added here soon.
+</p>
+
+<p>
+This page will eventually include:
+</p>
+
+<ul style="margin-left:20px;line-height:2;">
+<li>Items per hour</li>
+<li>Required Minecraft version</li>
+<li>AFK or Manual</li>
+<li>Build dimensions</li>
+<li>Difficulty</li>
+<li>World Download</li>
+</ul>
+
+</div>
+
+</section>
+
+<footer>
+Fresh Schematics © 2026
+</footer>
+
+<script>
+
+function showPage(page){
+
+document.querySelectorAll(".page").forEach(function(p){
+
+p.classList.remove("active");
+
+});
+
+document.getElementById(page).classList.add("active");
+
+}
+
+function searchSchematics(){
+
+let input=document.getElementById("search").value.toLowerCase();
+
+let cards=document.querySelectorAll("#grid .card");
+
+cards.forEach(function(card){
+
+let text=card.innerText.toLowerCase();
+
+if(text.includes(input)){
+
+card.style.display="block";
+
+}else{
+
+card.style.display="none";
+
+}
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
